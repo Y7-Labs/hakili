@@ -56,7 +56,7 @@ Scores par cote, sorties par ligne, listes d'entraînement, images et modèles e
 ## Compare handwriting models
 
 Open [JupyterLab](http://127.0.0.1:8888/lab) and the private copy
-`data/private/02-baseline.ipynb`. The first cells let you select a held-out
+`data/private/compare-handwriting-models.ipynb`. The first cells let you select a held-out
 line or upload an image or PDF, choose a page and crop, and see the predictions
 beside the original and any reference. Use Tesseract PSM 13 for a single line
 or PSM 6 for a uniform text block. These checkpoints were evaluated on
@@ -95,13 +95,14 @@ both visual-text accuracy and markup fidelity. The current experiments retain
 the original test references and measure the model with its original alphabet.
 Neither proposed encoding was trained in this run.
 
-## Model release status
+## Download the trained models
 
-The base weights carry Apache 2.0 at the pinned
-[tessdata_best revision](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec).
-The pinned [CATMuS Modern dataset card](https://huggingface.co/datasets/CATMuS/modern/blob/a23ea5136db7512c1d9ef08698aac8335c3e3be0/README.md)
-declares CC BY 4.0. The local release package includes the upstream Apache
-license, both adapted checkpoints, SHA-256 checksums, and a model card with
-dataset attribution and usage. A check of any source-level conditions beyond
-the aggregate CATMuS declaration remains open. The package has not been
-uploaded to Hugging Face.
+Both adapted checkpoints are on [Hugging Face at a verified revision](https://huggingface.co/Y7-Labs/hakili-french-handwriting/tree/11c7957c260d087294c3ea06121a637e2caa3d7e).
+The base weights are Apache 2.0. The CATMuS project card and the three
+contributing dataset repositories declare CC BY 4.0. The model card lists
+each of the eight training shelfmarks and links the upstream projects.
+The public release contains the modified weights, the Apache license, the
+model card with aggregate results, and checksums. Archive scans and
+transcriptions remain local and their source conditions continue to apply.
+Both exported weights were verified by checksum and ran OCR after an
+unauthenticated download.

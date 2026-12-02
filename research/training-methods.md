@@ -40,3 +40,48 @@ decree reference against the identified field. A text-containment score alone
 would miss both classes of error. Training-set reward checks and human-verified
 held-out evaluation should use separate document sources and remain separately
 reported. [Ai2 training implementation](https://github.com/allenai/olmocr/tree/main/olmocr/train) · [Amini technical report](https://www.amini.ai/blog-post/introducing-soma-1x-lite-a-2b-model-for-document-intelligence)
+
+## Verify synthetic targets before GPU training
+
+Use the existing evaluator to test whether a reference table catches the
+errors that document OCR makes. A synthetic generator can retain the original
+cell matrix as the reference, render that matrix, and generate deliberately
+wrong candidates before expensive tuning. The controls below exercise the
+same evaluator used by Hakili. They validate the check itself. They provide
+no evidence of model improvement.
+
+| Control | Expected outcome |
+| --- | --- |
+| Exact cells at the right coordinates | Exact-table check passes |
+| Swap two numeric cells while keeping every token | Exact-table check fails |
+| Break the XML or truncate the generation | Invalid status and no CER |
+
+For an actual page-trained model, keep the image, target serialization and
+test cases linked to a source seed. Audit encoding round trips, font coverage
+and end-of-sequence handling before a training job. Split by document
+template and underlying source before rendering variants. Reserve genuine
+pages as a separate validation set. Amini describes that combination of
+controlled generation, supervised targets and verifiable rewards.
+[Methodology](https://www.amini.ai/blog-post/introducing-soma-1x-lite-a-2b-model-for-document-intelligence)
+
+## Available GPU routes
+
+- **This workstation.** PCI enumeration shows Intel Iris Xe and no NVIDIA
+  device. CUDA is unavailable here. The current Tesseract LSTM experiment
+  remains reproducible on CPU.
+- **Kaggle Notebooks.** Kaggle lists T4 x2 after retiring P100. Account quota
+  and live availability were not verified. Two 16 GB devices do not
+  automatically provide one 32 GB allocation. Start with one-device fit and
+  use only data cleared for cloud processing.
+  [Kaggle accelerator announcement](https://www.kaggle.com/product-announcements/735239)
+- **Hugging Face Jobs.** The hardware CLI listed one T4 16 GB at $0.40/h,
+  one L4 24 GB at $0.80/h, and one A100 80 GB at $2.50/h on 2 December 2026.
+  Prices are listed rates, before any other charges. No job was started.
+  [Hugging Face Jobs pricing](https://huggingface.co/docs/hub/en/jobs-pricing)
+
+Use the L4 as a paid fallback for a small supervised adapter fit check after
+verifying tokenizer round trips. Log peak VRAM, step time, image size, and
+allocation. Keep the existing CPU evaluator and held-out documents. A full
+GRPO run generates multiple completions per page and needs its own measured
+memory and throughput budget. The hardware list gives no evidence that it
+will fit on a T4 or an L4.

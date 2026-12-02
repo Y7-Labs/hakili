@@ -30,7 +30,7 @@ python -m unittest discover -s tests -f
 jupyter lab
 ```
 
-Start with `notebooks/01-corpus.ipynb` and `notebooks/02-baseline.ipynb`. Supply `--pid SERVER_PID` on Linux to record server RSS snapshots. Each run gets a new output directory.
+Start with `notebooks/01-corpus.ipynb` and `notebooks/compare-handwriting-models.ipynb`. Supply `--pid SERVER_PID` on Linux to record server RSS snapshots. Each run gets a new output directory.
 The [initial findings](research/findings.md) link the measured results to the study limitations.
 
 ## GitHub and Hugging Face
@@ -66,8 +66,9 @@ and the historical raw inference outputs are retained locally.
 
 Open [JupyterLab](http://127.0.0.1:8888/lab) and select
 **Compare handwriting models** in the private copy of the baseline notebook at
-`data/private/02-baseline.ipynb`. Choose one of 268 held-out manuscript lines
+`data/private/compare-handwriting-models.ipynb`. Choose one of 268 held-out manuscript lines
 or upload an image or PDF and compare all three recognizers. The notebook also
 shows the training curves and rejected annotations. For a new checkout, follow
-the [training and model instructions](research/rs003-adaptation.md#reproduction)
-and copy `notebooks/02-baseline.ipynb` into `data/private/` before opening it.
+the [training and model instructions](research/training-handwriting-recognizers.md#reproduction)
+and copy `notebooks/compare-handwriting-models.ipynb` into `data/private/` before opening it.
+Download the two experimental weights from the [verified Hugging Face release](https://huggingface.co/Y7-Labs/hakili-french-handwriting/tree/11c7957c260d087294c3ea06121a637e2caa3d7e).
