@@ -1,0 +1,14 @@
+[
+  {
+    "id": "public-demo",
+    "source": "synthetic",
+    "image": "public-demo.png",
+    "sha256": "049fc413be936581d88bfabe85e45b1b2bfbe5b2eb3273b294d5c65eccaf2efc",
+    "variant": "clean",
+    "parent": "demo",
+    "reference": "Document de démonstration\nRéférence HAK-01\nQuantité : 24",
+    "provenance": {
+      "source": "Y7 Labs public demo"
+    }
+  }
+]

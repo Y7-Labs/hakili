@@ -1,0 +1,57 @@
+# Hakili
+
+**Y7 Labs / Research**
+*Intelligence rooted in our realities.*
+
+Applied AI research and model development grounded in African languages, knowledge and contexts, starting in Burkina Faso.
+
+**GitHub description** — Applied AI research and model development grounded in African languages, knowledge, and realities.
+
+Hakili is an independent applied AI research and engineering project. RS-001 studies Soma-1X Lite on clean, degraded and handwritten documents. Read the [research vision](research/vision.md), [Soma literature notes](research/soma.md), [corpus provenance](data/README.md) and [experimental protocol](research/rs001.md).
+
+## Reproduce RS-001
+
+Run from the repository root. The inference process runs independently of the Conda environment.
+
+```sh
+conda env create -f environment.yml
+conda activate hakili
+python runtime/fetch-model.py
+```
+
+Linux x86-64 can use the [exact Conda lock](environment-linux-64.lock) with `conda create -n hakili --file environment-linux-64.lock`. For model serving, use the [runtime instructions](runtime/README.md). Start the native server in a separate terminal, then run:
+
+```sh
+python run.py results/my-run --runtime runtime/model.json
+python evaluate.py results/my-run > results/my-run/scores.json
+python run.py results/my-cache-run --runtime runtime/model.json --sample S01_clean --cache paired
+python evaluate.py results/my-cache-run > results/my-cache-run/scores.json
+python -m unittest discover -s tests -f
+jupyter lab
+```
+
+Start with `notebooks/01-corpus.ipynb` and `notebooks/02-baseline.ipynb`. Supply `--pid SERVER_PID` on Linux to record server RSS snapshots. Each run gets a new output directory.
+The [initial findings](research/findings.md) link the measured results to the study limitations.
+
+## GitHub and Hugging Face
+
+GitHub is the primary workspace for research documents, notebooks, code and reproducibility. The [Y7 Labs Hugging Face organization](https://huggingface.co/Y7-Labs) is the intended home for approved datasets, benchmarks and original checkpoints. Use `huggingface_hub` for pinned artifact acquisition and `datasets` for larger pinned datasets. Keep cards, manifests, scripts and provenance ready for review. Create private remote storage only for a concrete need and when the data terms permit it. Public release requires explicit approval.
+
+## Interactive experiments
+
+Start `./runtime/serve-native.sh` in one terminal. In another, run
+`jupyter lab --no-browser --ip=127.0.0.1 --port=8888 --ServerApp.port_retries=0`
+from the repository root with the Hakili environment active. Open
+[local JupyterLab](http://127.0.0.1:8888/lab) and authenticate using the
+token printed by Jupyter. Open `notebooks/03-experiment.ipynb` to run the demo
+or upload a document into `data/private/`. PDF previews require Poppler's
+`pdftoppm`. Soma readiness is at [port 8097](http://127.0.0.1:8097/health).
+
+The public demo is an original synthetic fixture for validating the workflow.
+The historical RS-001 corpus and raw outputs are retained locally. A fresh
+checkout uses the public demo as its corpus inspection example.
+
+Before working with private documents, copy the template with
+`mkdir -p data/private && cp -n notebooks/03-experiment.ipynb data/private/`.
+Open the ignored copy in JupyterLab. Notebook autosaves can contain images and
+text as well as code. Treat saved runs as private.

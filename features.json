@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "id": "RS-001",
+      "title": "Reproducible Soma baseline",
+      "criteria": [
+        "Pinned runtime inputs",
+        "Documented corpus",
+        "Scored image responses"
+      ],
+      "verify": "Run unit checks and baseline; validate notebooks",
+      "passes": true,
+      "evidence": "Proof unittest gate passed; 24 distinct images returned valid uncached responses; both notebooks executed with nbconvert."
+    }
+  ]
+}

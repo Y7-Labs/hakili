@@ -1,0 +1,11 @@
+name: hakili
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - jupyterlab=4.5
+  - nbconvert=7.16
+  - pillow=12.2
+  - huggingface_hub
+  - datasets

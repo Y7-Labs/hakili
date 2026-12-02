@@ -1,0 +1,22 @@
+{
+  "repo": "AminiTech/Soma-1X-lite-GGUF",
+  "revision": "1f69046c9f5e9cd3c5004cbcfe233ac845274812",
+  "native_revision": "8f320903089dcc088eb8c87f08f5ea164339992b",
+  "llama_build": "b12910",
+  "llama_commit": "6d0716cff",
+  "context": 8192,
+  "image_min_tokens": 64,
+  "image_max_tokens": 4096,
+  "cpu_threads": 6,
+  "port": 8097,
+  "weights": [
+    {
+      "name": "Soma-1X-lite-Q8_0.gguf",
+      "sha256": "389ee2aa6aa08f22b701f8fe7c208d5de94e44950a0ce6c6ef95e175de8cb901"
+    },
+    {
+      "name": "mmproj-Soma-1X-lite-F16.gguf",
+      "sha256": "396820816a231080b34e53f85ceee02728f393c1bc5cdf627205234591004a38"
+    }
+  ]
+}
