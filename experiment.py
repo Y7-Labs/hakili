@@ -70,6 +70,9 @@ def execute(folder, config, images):
                 if not any(c in sample["reference"] for c in sample["characters"]):
                     sample.pop("characters")
                 result["score"] = score(sample, choice["message"]["content"], choice["finish_reason"])
+                if str(page) not in config["references"]:
+                    for metric in ("cer", "wer", "completeness", "unmatched_word_insertions", "word_substitutions"):
+                        result["score"].pop(metric, None)
             except (KeyError, IndexError, TypeError):
                 result["score"] = {"status": "malformed"}
         write(folder / f"page-{page}.json", result)
