@@ -56,10 +56,10 @@ Before working with private documents, copy the template with
 Open the ignored copy in JupyterLab. Notebook autosaves can contain images and
 text as well as code. Treat saved runs as private.
 
-## RS-001 public evaluation subset
+## CATMuS archival OCR samples
 
 The five attributed CATMuS line crops, reference transcriptions and source
-metadata are available from the [pinned Hugging Face dataset revision](https://huggingface.co/datasets/Y7-Labs/hakili-rs001-catmus/tree/b18be2576de7aa6241fa460ab2926ec48c701c69).
+metadata are available from the [pinned Hugging Face dataset revision](https://huggingface.co/datasets/Y7-Labs/hakili-catmus-ocr-samples/tree/b18be2576de7aa6241fa460ab2926ec48c701c69).
 This subset covers archival line transcription. The synthetic RS-001 kit
 and the historical raw inference outputs are retained locally.
 ## Compare handwriting models
