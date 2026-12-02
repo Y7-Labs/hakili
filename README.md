@@ -62,3 +62,12 @@ The five attributed CATMuS line crops, reference transcriptions and source
 metadata are available from the [pinned Hugging Face dataset revision](https://huggingface.co/datasets/Y7-Labs/hakili-rs001-catmus/tree/b18be2576de7aa6241fa460ab2926ec48c701c69).
 This subset covers archival line transcription. The synthetic RS-001 kit
 and the historical raw inference outputs are retained locally.
+## Compare handwriting models
+
+Open [JupyterLab](http://127.0.0.1:8888/lab) and select
+**Compare handwriting models** in the private copy of the baseline notebook at
+`data/private/02-baseline.ipynb`. Choose one of 268 held-out manuscript lines
+or upload an image or PDF and compare all three recognizers. The notebook also
+shows the training curves and rejected annotations. For a new checkout, follow
+the [training and model instructions](research/rs003-adaptation.md#reproduction)
+and copy `notebooks/02-baseline.ipynb` into `data/private/` before opening it.
