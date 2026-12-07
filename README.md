@@ -9,6 +9,10 @@ Applied AI research and model development grounded in African languages, knowled
 
 Hakili is an independent applied AI research and engineering project. RS-001 studies Soma-1X Lite on clean, degraded and handwritten documents. Read the [research vision](research/vision.md), [Soma literature notes](research/soma.md), [corpus provenance](data/README.md) and [experimental protocol](research/rs001.md).
 
+## Research roadmap
+
+The [conceptual roadmap](research/roadmap.md) connects document recognition, structured data and future models. The [proposed MeMo study](research/memo-experiment.md) defines a bounded comparison of trained memory and document retrieval; it has not been executed. The [continuation note](research/next-session.md) preserves the research handoff and the next product-discovery steps for NOMA. Research does not block product maintenance.
+
 ## Reproduce RS-001
 
 Run from the repository root. The inference process runs independently of the Conda environment.
